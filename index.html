@@ -1,654 +1,657 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RESET.RECOMPOSE — Coaching software that tells your clients the truth</title>
-<meta name="description" content="Habit and nutrition coaching software for independent coaches. Evidence-backed habits, honest adherence numbers, and AI that waits for your review. Built by a practicing coach.">
-<meta property="og:title" content="RESET.RECOMPOSE — Coaching software that tells your clients the truth">
-<meta property="og:description" content="Track habits, food, workouts, and weekly progress in one private client link. Built by a practicing coach for coaches managing 5–40 clients.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.resetrecompose.com/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESET.RECOMPOSE | Better coaching. Clearer progress.</title>
+<meta name="description" content="Coaching software for independent nutrition and fitness coaches in India. See which client needs you, keep call notes and tasks, and send honest reports. First month ₹1,000.">
+<meta name="theme-color" content="#fdf8f2">
 <link rel="canonical" href="https://www.resetrecompose.com/">
+<link rel="icon" type="image/png" href="images/rr-mark.png">
+<link rel="apple-touch-icon" href="images/rr-mark.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RESET.RECOMPOSE">
+<meta property="og:title" content="RESET.RECOMPOSE | Better coaching. Clearer progress.">
+<meta property="og:description" content="Coaching software for independent nutrition and fitness coaches in India. See which client needs you, keep call notes and tasks, and send honest reports. First month ₹1,000.">
+<meta property="og:url" content="https://www.resetrecompose.com/">
+<meta property="og:image" content="https://www.resetrecompose.com/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg-page:#FBF9F6; --bg-card:#FEFCF9; --bg-card-alt:#F5F5F3;
-    --accent:#C8956C; --accent-light:#F3E4D7; --accent-dark:#B07D2E;
-    --dark:#1A1410; --muted:#6B6155; --muted-light:#8B7355;
-    --border:#E3DCD1; --success:#2E8B6E; --success-light:#EBF7F3;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
-  body{
-    font-family:'Montserrat',sans-serif; background:var(--bg-page); color:var(--dark);
-    -webkit-font-smoothing:antialiased; line-height:1.6; overflow-x:hidden;
-  }
-  .mono{font-family:'JetBrains Mono',monospace;}
-  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
-  img{max-width:100%; display:block;}
-  a{color:inherit;}
-
-  /* ---------- Header ---------- */
-  header{
-    position:sticky; top:0; z-index:50; background:rgba(251,249,246,0.92);
-    backdrop-filter:blur(8px); border-bottom:1px solid var(--border);
-  }
-  .header-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1180px; margin:0 auto;}
-  .wordmark-group{display:flex; align-items:center; gap:10px;}
-  .logo-mark{width:26px; height:26px; color:var(--dark); flex-shrink:0; display:inline-flex;}
-  .logo-mark svg{width:100%; height:100%; display:block;}
-  .logo-mark-badge{width:44px; height:44px; color:white; display:inline-flex; --logo-dot-color:var(--dark);}
-  .logo-mark-badge svg{width:100%; height:100%; display:block;}
-  .wordmark{font-weight:800; font-size:18px; letter-spacing:0.01em;}
-  .wordmark .dot{color:var(--accent);}
-  .header-cta{
-    background:var(--dark); color:var(--bg-page); border:none; border-radius:10px;
-    padding:10px 20px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer;
-    transition:transform 0.15s ease, background 0.15s ease;
-  }
-  .header-cta:hover{background:var(--accent-dark); transform:translateY(-1px);}
-  .header-cta:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
-
-  /* ---------- Hero ---------- */
-  .hero{padding:72px 0 56px;}
-  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:start;}
-  .hero-for{font-size:14px; color:var(--muted); font-weight:600; margin-bottom:18px; letter-spacing:0.01em;}
-  h1{
-    font-size:clamp(36px, 5vw, 50px); font-weight:900; line-height:1.06; letter-spacing:-0.02em; margin-bottom:22px;
-  }
-  h1 .accent-word{color:var(--accent);}
-  .hero-sub{font-size:17px; color:var(--muted); max-width:520px; margin-bottom:28px; font-weight:500; line-height:1.65;}
-
-  /* ---------- Hero screenshot ---------- */
-  .hero-showcase{
-    margin:48px 0 0; padding:0 28px 64px;
-  }
-  .hero-showcase-inner{max-width:1180px; margin:0 auto;}
-  .hero-showcase-inner img{
-    width:100%; height:auto; display:block; border-radius:12px; border:1px solid var(--border);
-    box-shadow:0 12px 40px rgba(26,20,16,0.10);
-  }
-
-  /* ---------- Lead form ---------- */
-  .lead-card{
-    background:var(--bg-card); border:1px solid var(--border); border-radius:20px;
-    padding:32px; box-shadow:0 8px 32px rgba(26,20,16,0.06); position:relative;
-  }
-  .lead-card::before{
-    content:""; position:absolute; top:-1px; left:24px; right:24px; height:4px;
-    background:linear-gradient(90deg, var(--accent), var(--success)); border-radius:0 0 4px 4px;
-  }
-  .lead-card h3{font-size:19px; font-weight:800; margin-bottom:6px;}
-  .lead-card p.sub{font-size:13.5px; color:var(--muted); margin-bottom:22px;}
-  .field{margin-bottom:14px;}
-  .field label{display:block; font-size:12px; font-weight:700; color:var(--muted-light); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;}
-  .field input, .field select{
-    width:100%; padding:12px 14px; border:2px solid var(--border); border-radius:10px;
-    font-family:inherit; font-size:14px; color:var(--dark); background:white; outline:none;
-    transition:border-color 0.15s ease;
-  }
-  .field input:focus, .field select:focus{border-color:var(--accent);}
-  .field input:focus-visible, .field select:focus-visible{outline:2px solid var(--accent); outline-offset:1px;}
-  .submit-btn{
-    width:100%; padding:14px; background:var(--dark); border:none; border-radius:11px;
-    color:var(--bg-page); font-family:inherit; font-weight:800; font-size:14.5px;
-    cursor:pointer; margin-top:6px; transition:transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .submit-btn:hover{transform:translateY(-1px); box-shadow:0 6px 20px rgba(26,20,16,0.2);}
-  .submit-btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
-  .form-note{font-size:11.5px; color:var(--muted-light); text-align:center; margin-top:12px;}
-  .form-explore{text-align:center; margin-top:16px;}
-  .form-explore a{font-size:13px; color:var(--accent-dark); font-weight:600; text-decoration:none; border-bottom:1px solid var(--accent-light);}
-  .form-explore a:hover{border-bottom-color:var(--accent-dark);}
-
-  /* Confirmation panel */
-  .confirmation-panel{display:none; text-align:center; padding:24px 16px;}
-  .confirmation-panel.show{display:block;}
-  .confirmation-panel h4{font-size:18px; font-weight:800; color:var(--dark); margin-bottom:8px;}
-  .confirmation-panel p{font-size:14px; color:var(--muted); line-height:1.6;}
-
-  /* ---------- Section shells ---------- */
-  section{padding:72px 0;}
-  .section-label{
-    font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
-    color:var(--accent-dark); margin-bottom:12px;
-  }
-  h2{font-size:32px; font-weight:800; letter-spacing:-0.01em; margin-bottom:16px; max-width:640px;}
-  .section-sub{font-size:16px; color:var(--muted); max-width:600px; margin-bottom:44px;}
-
-  /* ---------- Credibility ---------- */
-  .credibility{background:var(--dark); color:var(--bg-page); border-radius:24px; margin:0 28px; padding:48px 44px;}
-  .credibility .wrap{max-width:1120px; padding:0;}
-  .cred-grid{display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:center;}
-  .cred-badge{
-    width:88px; height:88px; border-radius:50%; background:var(--accent); flex-shrink:0;
-    display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:900;
-  }
-  .credibility h3{font-size:24px; font-weight:800; margin-bottom:10px;}
-  .credibility p{font-size:15px; color:#D9CFC5; max-width:640px;}
-  .cred-stats{display:flex; gap:32px; margin-top:20px; flex-wrap:wrap;}
-  .cred-stat .num{font-family:'JetBrains Mono',monospace; font-weight:700; font-size:20px; color:var(--accent);}
-  .cred-stat .label{font-size:11.5px; color:#B5A99A; margin-top:2px;}
-
-  /* ---------- Proof / signature section ---------- */
-  .proof-section{background:var(--bg-card-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
-  .proof-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start;}
-  .proof-frame{
-    border-radius:18px; overflow:hidden; border:1px solid var(--border);
-    box-shadow:0 16px 44px rgba(26,20,16,0.09); background:white; cursor:zoom-in; position:relative;
-  }
-  .proof-frame img{width:100%; display:block; max-height:520px; object-fit:cover; object-position:top; transition:transform 0.2s ease;}
-  .proof-frame:hover img{transform:scale(1.015);}
-  .proof-note{
-    background:var(--dark); color:white; padding:14px 18px; border-radius:0 0 18px 18px;
-    font-size:13px; font-weight:600; line-height:1.5; margin-top:-18px; position:relative; z-index:2;
-    border-top:3px solid var(--accent);
-  }
-  .proof-caption{text-align:center; font-size:13px; color:var(--muted-light); margin-top:32px; font-style:italic;}
-  @media(max-width:820px){
-    .proof-grid{grid-template-columns:1fr;}
-  }
-
-  /* ---------- Differentiators ---------- */
-  .diff-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
-  .diff-card{background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:28px 24px;}
-  .diff-card h4{font-size:17px; font-weight:800; margin-bottom:10px; line-height:1.3;}
-  .diff-card p{font-size:13.5px; color:var(--muted); line-height:1.65;}
-  .diff-tag{
-    display:inline-block; margin-top:14px; font-size:11px; font-weight:700; color:var(--success);
-    background:var(--success-light); padding:4px 10px; border-radius:8px;
-  }
-
-  /* ---------- Showcase ---------- */
-  .showcase-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:20px;}
-  .shot{border-radius:16px; overflow:hidden; border:1px solid var(--border); background:white; box-shadow:0 6px 20px rgba(26,20,16,0.05); display:flex; flex-direction:column;}
-  .shot-img-frame{width:100%; aspect-ratio:9/16; background:var(--bg-card-alt); overflow:hidden; cursor:zoom-in; position:relative;}
-  .shot-img-frame img{width:100%; height:100%; object-fit:contain; display:block; transition:transform 0.2s ease;}
-  .shot-img-frame:hover img{transform:scale(1.03);}
-  .shot-caption{padding:14px 16px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--border); font-weight:500;}
-  @media(max-width:600px){
-    .showcase-grid{grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));}
-  }
-
-  /* ---------- Lightbox ---------- */
-  .lightbox{
-    position:fixed; inset:0; background:rgba(20,15,12,0.92); z-index:200; display:none;
-    align-items:center; justify-content:center; padding:40px 20px; cursor:zoom-out;
-  }
-  .lightbox.open{display:flex;}
-  .lightbox img{max-width:min(90vw, 640px); max-height:88vh; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.4); cursor:default;}
-  .lightbox-close{
-    position:absolute; top:24px; right:28px; width:40px; height:40px; border-radius:50%;
-    background:rgba(255,255,255,0.12); color:white; border:none; font-size:20px; cursor:pointer;
-    display:flex; align-items:center; justify-content:center; transition:background 0.15s ease;
-  }
-  .lightbox-close:hover{background:rgba(255,255,255,0.22);}
-  .lightbox-close:focus-visible{outline:2px solid white; outline-offset:2px;}
-
-  /* ---------- Features ---------- */
-  .feature-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
-  .feature-card{
-    background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:24px;
-    display:flex; gap:16px; align-items:flex-start;
-  }
-  .feature-icon{
-    width:44px; height:44px; border-radius:12px; background:var(--accent-light); flex-shrink:0;
-    display:flex; align-items:center; justify-content:center; font-size:20px;
-  }
-  .feature-card h4{font-size:15px; font-weight:800; margin-bottom:6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
-  .feature-card p{font-size:13px; color:var(--muted); line-height:1.6;}
-  .soon-tag{
-    font-size:10px; font-weight:800; letter-spacing:0.05em; color:var(--muted-light);
-    background:var(--bg-card-alt); border:1px solid var(--border); padding:2px 8px; border-radius:7px; text-transform:uppercase;
-  }
-  @media(max-width:700px){ .feature-grid{grid-template-columns:1fr;} }
-
-  /* ---------- How it works ---------- */
-  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:32px;}
-  .step{position:relative; padding-left:0;}
-  .step-num{
-    font-family:'JetBrains Mono',monospace; font-size:34px; font-weight:700; color:var(--accent-light);
-    -webkit-text-stroke:1.5px var(--accent); display:block; margin-bottom:12px;
-  }
-  .step h4{font-size:16px; font-weight:800; margin-bottom:8px;}
-  .step p{font-size:13.5px; color:var(--muted); line-height:1.6;}
-
-  /* ---------- Pricing ---------- */
-  .pricing-section{background:var(--bg-card-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
-  .founding-banner{
-    background:var(--accent-light); border:1px solid var(--accent); color:var(--accent-dark);
-    border-radius:12px; padding:12px 18px; font-size:13px; font-weight:700; text-align:center;
-    margin-bottom:36px; max-width:560px;
-  }
-  .pricing-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:820px;}
-  .price-card{background:var(--bg-card); border:1px solid var(--border); border-radius:18px; padding:32px;}
-  .price-card.featured{border:2px solid var(--accent); position:relative;}
-  .price-card h4{font-size:15px; font-weight:700; color:var(--muted-light); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;}
-  .price-card .amount{font-family:'JetBrains Mono',monospace; font-size:38px; font-weight:700; margin-bottom:2px;}
-  .price-card .amount .period{font-size:14px; color:var(--muted-light); font-weight:500;}
-  .price-card .limit{font-size:13px; color:var(--muted); margin-bottom:20px;}
-  .price-features{list-style:none; margin-bottom:0;}
-  .price-features li{font-size:13.5px; color:var(--dark); padding:7px 0; border-top:1px solid var(--border); padding-left:22px; position:relative;}
-  .price-features li:first-child{border-top:none;}
-  .price-features li::before{content:"✓"; position:absolute; left:0; color:var(--success); font-weight:700;}
-  .pricing-cta{text-align:center; margin-top:32px;}
-  .pricing-cta a{
-    display:inline-block; background:var(--dark); color:var(--bg-page); border-radius:11px;
-    padding:14px 32px; font-family:inherit; font-weight:800; font-size:14.5px;
-    text-decoration:none; transition:transform 0.15s ease;
-  }
-  .pricing-cta a:hover{transform:translateY(-1px);}
-
-  /* ---------- FAQ ---------- */
-  .faq-item{border-bottom:1px solid var(--border);}
-  .faq-q{
-    display:flex; justify-content:space-between; align-items:center; padding:20px 4px;
-    cursor:pointer; font-weight:700; font-size:15px; background:none; border:none;
-    width:100%; text-align:left; font-family:inherit; color:var(--dark);
-  }
-  .faq-q:focus-visible{outline:2px solid var(--accent); outline-offset:-2px;}
-  .faq-q .icon{color:var(--accent); font-size:18px; transition:transform 0.2s ease; flex-shrink:0; margin-left:16px;}
-  .faq-item.open .faq-q .icon{transform:rotate(45deg);}
-  .faq-a{max-height:0; overflow:hidden; transition:max-height 0.25s ease;}
-  .faq-a p{font-size:14px; color:var(--muted); padding-bottom:20px; padding-right:40px; line-height:1.7;}
-  .faq-item.open .faq-a{max-height:200px;}
-
-  /* ---------- Final CTA ---------- */
-  .final-cta{text-align:center; padding:80px 0;}
-  .final-cta h2{margin:0 auto 14px; max-width:560px;}
-  .final-cta .section-sub{margin:0 auto 32px;}
-  .cta-btn-large{
-    display:inline-block; background:var(--dark); color:var(--bg-page);
-    border:none; border-radius:12px; padding:16px 36px; font-family:inherit; font-weight:800;
-    font-size:15px; cursor:pointer; text-decoration:none; transition:transform 0.15s ease;
-  }
-  .cta-btn-large:hover{transform:translateY(-2px);}
-
-  /* ---------- Footer ---------- */
-  footer{border-top:1px solid var(--border); padding:36px 0; text-align:center;}
-  footer .wordmark{justify-content:center; margin-bottom:6px;}
-  footer p{font-size:12.5px; color:var(--muted-light);}
-
-  @media(max-width:900px){
-    .hero-grid{grid-template-columns:1fr; gap:40px;}
-    h1{font-size:36px;}
-    .diff-grid{grid-template-columns:1fr;}
-    .steps{grid-template-columns:1fr; gap:28px;}
-    .cred-grid{grid-template-columns:1fr; text-align:center;}
-    .cred-grid .cred-badge{margin:0 auto;}
-    .cred-stats{justify-content:center;}
-    .pricing-grid{grid-template-columns:1fr;}
-    section{padding:52px 0;}
-    .credibility{margin:0 16px; padding:36px 24px;}
-  }
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[id]{scroll-margin-top:88px}
+img{max-width:100%}
+img[data-zoom]{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(44,24,16,0.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(96vw,1600px);max-height:92vh;width:auto;height:auto;border-radius:12px;background:#fdf8f2;cursor:default}
+.lightbox button{position:absolute;top:16px;right:16px;font:inherit;font-size:15px;font-weight:600;background:#fdf8f2;color:#2c1810;border:none;border-radius:999px;padding:8px 16px;cursor:pointer}
+body{margin:0;background:#fdf8f2}
+a{color:#2c1810}a:hover{color:#6b5744}
+summary{cursor:pointer;list-style:none}
+.hero-mobile-notes{display:none}
+@media (max-width:720px){
+.nav-links,.nav-login{display:none!important}
+.hero-note,.hero-cap{display:none!important}
+.hero-mobile-notes{display:block}
+.fab-text{display:none}
+.email-fab{padding:16px!important}
+}
+summary::-webkit-details-marker{display:none}
+details[open] .faq-plus{transform:rotate(45deg)}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #2c1810;outline-offset:3px}
 </style>
 </head>
 <body>
+<div style="width: 100%; background: #fdf8f2; color: #2c1810; font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 17px; line-height: 1.65;">
 
-<header>
-  <div class="header-inner">
-    <div class="wordmark-group">
-      <span class="logo-mark"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="354 120 288 277" xml:space="preserve"> <path fill="currentColor" opacity="1.000000" stroke="none" d=" M562.764771,151.158569 C592.971375,169.648788 611.672424,195.999222 620.529663,230.606018 C613.410278,231.790695 607.015808,231.561890 600.679016,230.910339 C598.383789,230.674377 598.379395,227.873901 597.746460,226.065384 C591.448486,208.067978 581.451904,192.497208 566.866638,180.161942 C525.277954,144.988846 465.165344,148.608780 428.015778,188.535721 C407.056885,211.061508 397.200531,238.092300 399.578094,268.561371 C403.086151,313.516968 435.920197,349.430420 474.958435,359.787598 C488.943298,363.497894 500.006104,371.524567 509.423615,382.030060 C508.332672,384.218079 506.680023,383.859650 505.270050,383.876190 C441.925323,384.618988 393.729492,343.190399 381.249542,286.682983 C366.114899,218.155472 411.242218,148.694183 480.610687,136.578369 C509.641388,131.507904 536.921692,136.223480 562.764771,151.158569 z"/><path fill="currentColor" opacity="1.000000" stroke="none" d=" M509.665436,317.400970 C508.602783,317.871857 507.864227,318.244171 506.179138,319.093567 C528.884949,340.283264 551.250671,361.155548 573.616394,382.027832 C573.448242,382.464142 573.280151,382.900421 573.112000,383.336731 C566.387451,383.336731 559.617676,382.851105 552.950745,383.470764 C546.024536,384.114532 541.214966,381.574280 536.292725,376.897461 C511.535095,353.374176 486.446564,330.199280 461.496735,306.877930 C460.227844,305.691895 458.437714,304.776581 458.496338,302.511841 C460.451660,301.090302 462.672638,301.805603 464.743988,301.703308 C475.701965,301.161987 486.762024,302.925507 497.629791,300.666992 C512.796326,297.515228 521.430237,284.104553 519.620728,267.008606 C518.102478,252.665482 506.048218,241.416306 491.690002,241.300278 C473.860901,241.156204 456.027588,241.116287 438.200897,241.370071 C433.294128,241.439957 431.887726,239.734741 431.980103,235.027756 C432.256500,220.941422 430.626007,221.988922 444.870209,222.106842 C461.859528,222.247452 478.855377,221.540329 495.839386,222.617706 C518.948059,224.083588 537.718018,243.126511 539.413818,266.468506 C540.645630,283.424072 536.380676,298.065338 523.297607,309.581085 C519.350525,313.055359 514.898682,315.544312 509.665436,317.400970 z"/><path fill="currentColor" opacity="1.000000" stroke="none" d=" M567.614990,352.384277 C560.003845,345.098694 559.995789,345.089417 567.432617,338.611237 C580.213684,327.477722 589.644226,313.944305 595.920654,298.259583 C597.323364,294.754425 599.240784,293.404999 602.963806,293.604889 C608.041077,293.877563 613.143982,293.672974 618.888428,293.672974 C617.376160,301.987915 614.438171,308.816193 611.226990,315.474243 C603.757996,330.960327 593.176331,344.040497 580.184021,355.306824 C576.167480,358.789764 573.203735,359.078674 570.051025,354.671631 C569.482361,353.876740 568.612610,353.297241 567.614990,352.384277 z"/><path class="logo-dot" fill="var(--logo-dot-color, #C8956C)" opacity="1.000000" stroke="none" d=" M596.673157,255.048676 C601.112244,247.294647 608.339355,243.933807 616.022217,245.763046 C623.420837,247.524582 628.792786,253.855164 629.245728,261.346222 C629.702820,268.905670 625.215942,276.111969 618.071777,278.399475 C611.728638,280.430511 605.445618,280.036377 600.446411,275.040039 C594.872375,269.469238 593.414368,262.833405 596.673157,255.048676 z"/> </svg></span>
-      <div class="wordmark">RESET<span class="dot">.</span>RECOMPOSE</div>
+<!-- Nav -->
+<header style="position: sticky; top: 0; z-index: 20; background: #fdf8f2; border-bottom: 1px solid #e6dccd;">
+  <nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;">
+    <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #2c1810;">
+      <img src="images/rr-mark.png" alt="" style="width: 34px; height: 34px;">
+      <span style="font-weight: 600; font-size: 16px; letter-spacing: 0.06em;">RESET<span style="color: #c8956c;">.</span>RECOMPOSE</span>
+    </a>
+    <div class="nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-size: 15px; font-weight: 500;">
+      <a href="#product" style="text-decoration: none; padding: 12px 0;">Product</a>
+      <a href="#refuse" style="text-decoration: none; padding: 12px 0;">Our stance</a>
+      <a href="#pricing" style="text-decoration: none; padding: 12px 0;">Pricing</a>
+      <a href="#faq" style="text-decoration: none; padding: 12px 0;">FAQ</a>
     </div>
-    <button class="header-cta" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})">Apply for Founding Access</button>
-  </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <a class="nav-login" href="https://coach.app.resetrecompose.com" style="font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 8px;">Coach login</a>
+      <a href="#apply" style="font-size: 15px; font-weight: 600; text-decoration: none; background: #e8734a; color: #2c1810; padding: 12px 24px; border-radius: 999px; white-space: nowrap;">Apply</a>
+    </div>
+  </nav>
 </header>
 
-<section class="hero">
-  <div class="wrap hero-grid">
+<!-- Hero -->
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 40px; display: flex; flex-direction: column; gap: 48px; align-items: center; text-align: center;">
+  <div style="max-width: 860px; min-width: 0; display: flex; flex-direction: column; align-items: center;">
+    <p style="margin: 0 0 20px; font-size: 15px; font-weight: 500; color: #6b5744;">For independent nutrition and fitness coaches with 5 to 40 clients</p>
+    <h1 style="margin: 0 0 24px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(42px, 5.2vw, 72px); line-height: 1.05; letter-spacing: -0.01em;">You became a coach to coach, not to chase logs</h1>
+    <p style="margin: 0 0 32px; font-size: 19px; line-height: 1.6; color: #4a3a2e; max-width: 600px;">Let the app keep track of the logging and follow-ups, so you can grow your coaching without growing your workday.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center;">
+      <a href="#apply" style="font-weight: 600; text-decoration: none; background: #e8734a; color: #2c1810; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Apply for founding access</a>
+      <a href="#product" style="font-weight: 600; text-decoration: none; color: #2c1810; padding: 16px 24px; border-radius: 999px; border: 1.5px solid #2c1810; font-size: 16px;">See the product</a>
+    </div>
+    <p style="margin: 20px 0 0; font-size: 14px; color: #6b5744;">15 founding spots. Your first month is ₹1,000. A personal reply within 24 hours.</p>
+  </div>
+
+  <figure style="width: 100%; min-width: 0; margin: 0; text-align: left;">
+    <div style="position: relative; container-type: inline-size;">
+      <img data-zoom fetchpriority="high" decoding="async" src="images/hero-devices.webp" alt="Coach dashboard on a laptop, next to Meera's phone showing her coach's check-in message" style="display: block; width: 100%; height: auto;">
+      <span class="hero-note" aria-hidden="true" style="position: absolute; left: 24.6%; top: 47.6%; width: 5.9%; height: 3%; border: 2px solid #c8956c; border-radius: 8px; box-sizing: border-box;"></span>
+      <span class="hero-note" aria-hidden="true" style="position: absolute; left: 19.2%; top: 49.1%; width: 5.4%; height: 2px; background: #2c1810;"></span>
+      <p class="hero-note" style="position: absolute; left: 3.6%; top: 49.2%; transform: translateY(-50%); margin: 0; white-space: nowrap; background: #2c1810; color: #fdf8f2; font-size: max(12px, 1.4cqw); font-weight: 500; line-height: 1.35; padding: 1cqw 1.4cqw; border-radius: 12px; box-shadow: 0 8px 20px rgba(44,24,16,0.18);">Meera hasn't logged<br>in 3 days</p>
+      <span class="hero-note" aria-hidden="true" style="position: absolute; left: 52.7%; top: 46.1%; width: 4.2%; height: 3.6%; border: 2px solid #c8956c; border-radius: 8px; box-sizing: border-box;"></span>
+      <span class="hero-note" aria-hidden="true" style="position: absolute; left: 56.9%; top: 47.9%; width: 2.4%; height: 2px; background: #2c1810;"></span>
+      <p class="hero-note" style="position: absolute; left: 59.3%; top: 47.9%; transform: translateY(-50%); margin: 0; background: #2c1810; color: #fdf8f2; font-size: max(12px, 1.4cqw); font-weight: 500; line-height: 1.35; padding: 1cqw 1.4cqw; border-radius: 12px; white-space: nowrap; box-shadow: 0 8px 20px rgba(44,24,16,0.18);">One tap to<br>nudge her</p>
+    </div>
+    <figcaption class="hero-cap" style="margin: 4px 0 0 72.8%; width: 27.2%; text-align: center; font-size: 15px; font-weight: 500; color: #6b5744;">What Meera sees after the nudge</figcaption>
+  </figure>
+  <div class="hero-mobile-notes" style="width: 100%; text-align: left;">
+    <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 15px; color: #4a3a2e;">
+      <li style="display: flex; gap: 12px;"><span style="flex: 0 0 24px; height: 24px; border-radius: 12px; background: #2c1810; color: #fdf8f2; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center;">1</span>Meera hasn't logged in 3 days, so she shows up under Not logging</li>
+      <li style="display: flex; gap: 12px;"><span style="flex: 0 0 24px; height: 24px; border-radius: 12px; background: #2c1810; color: #fdf8f2; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center;">2</span>One tap on Nudge sends her a check-in</li>
+      <li style="display: flex; gap: 12px;"><span style="flex: 0 0 24px; height: 24px; border-radius: 12px; background: #2c1810; color: #fdf8f2; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center;">3</span>The phone shows what Meera sees after the nudge</li>
+    </ol>
+  </div>
+</section>
+
+<!-- Honest numbers -->
+<section aria-label="RESET.RECOMPOSE in numbers" style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 72px;">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid #e6dccd; border-bottom: 1px solid #e6dccd;">
+    <div style="padding: 28px 24px 28px 0;">
+      <p style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: 44px; line-height: 1.1;">99</p>
+      <p style="margin: 8px 0 0; font-size: 15px; color: #6b5744;">habits, each citing the study behind it</p>
+    </div>
+    <div style="padding: 28px 24px;">
+      <p style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: 44px; line-height: 1.1;">18</p>
+      <p style="margin: 8px 0 0; font-size: 15px; color: #6b5744;">real clients logging on it every day</p>
+    </div>
+    <div style="padding: 28px 24px;">
+      <p style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: 44px; line-height: 1.1;">3</p>
+      <p style="margin: 8px 0 0; font-size: 15px; color: #6b5744;">languages for food logs: Hindi, English, Hinglish</p>
+    </div>
+    <div style="padding: 28px 24px;">
+      <p style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: 44px; line-height: 1.1;">0</p>
+      <p style="margin: 8px 0 0; font-size: 15px; color: #6b5744;">streaks, badges or daily scores</p>
+    </div>
+  </div>
+</section>
+
+<!-- Old way vs this way -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 96px;">
+  <h2 style="margin: 0 0 16px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; max-width: 760px;">A plan shows the intention. Tracking shows what actually happened</h2>
+  <p style="margin: 0 0 36px; font-size: 18px; color: #4a3a2e; max-width: 640px;">Most coaches in India run the days in between on WhatsApp and a spreadsheet. Here is what changes.</p>
+  <div style="overflow-x: auto; border: 1px solid #e6dccd; border-radius: 16px; background: #ffffff;">
+    <table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px;">
+      <thead>
+        <tr style="background: #f5efe6; text-align: left;">
+          <th scope="col" style="padding: 20px 24px; font-weight: 600; width: 24%;"></th>
+          <th scope="col" style="padding: 20px 24px; font-weight: 600; color: #6b5744;">WhatsApp and Excel</th>
+          <th scope="col" style="padding: 20px 24px; font-weight: 700;">RESET.RECOMPOSE</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-top: 1px solid #ede4d8;">
+          <th scope="row" style="padding: 20px 24px; text-align: left; font-weight: 600;">Daily logging</th>
+          <td style="padding: 20px 24px; color: #6b5744;">Screenshots and voice notes in a chat</td>
+          <td style="padding: 20px 24px;">A tap per habit, food typed or spoken</td>
+        </tr>
+        <tr style="border-top: 1px solid #ede4d8;">
+          <th scope="row" style="padding: 20px 24px; text-align: left; font-weight: 600;">Seeing the week</th>
+          <td style="padding: 20px 24px; color: #6b5744;">Scroll back through every chat</td>
+          <td style="padding: 20px 24px;">A review for any period, with patterns</td>
+        </tr>
+        <tr style="border-top: 1px solid #ede4d8;">
+          <th scope="row" style="padding: 20px 24px; text-align: left; font-weight: 600;">Spotting a slip</th>
+          <td style="padding: 20px 24px; color: #6b5744;">At the next consultation call</td>
+          <td style="padding: 20px 24px;">Sorted into "needs you" the same week</td>
+        </tr>
+        <tr style="border-top: 1px solid #ede4d8;">
+          <th scope="row" style="padding: 20px 24px; text-align: left; font-weight: 600;">Why a habit matters</th>
+          <td style="padding: 20px 24px; color: #6b5744;">Explained once, then forgotten</td>
+          <td style="padding: 20px 24px;">A cited study, one tap away</td>
+        </tr>
+        <tr style="border-top: 1px solid #ede4d8;">
+          <th scope="row" style="padding: 20px 24px; text-align: left; font-weight: 600;">Calories and macros</th>
+          <td style="padding: 20px 24px; color: #6b5744;">Worked out by hand, if at all</td>
+          <td style="padding: 20px 24px;">Estimated from plain-language logs</td>
+        </tr>
+        <tr style="border-top: 1px solid #ede4d8;">
+          <th scope="row" style="padding: 20px 24px; text-align: left; font-weight: 600;">Getting a client started</th>
+          <td style="padding: 20px 24px; color: #6b5744;">Save their number, set up a new sheet</td>
+          <td style="padding: 20px 24px;">A name and a link. No email, phone number or password</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Product: three stories -->
+<section id="product" style="background: #f5efe6; border-top: 1px solid #e6dccd; border-bottom: 1px solid #e6dccd;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 96px;">
+
+    <!-- Story 1 -->
     <div>
-      <p class="hero-for">For independent nutrition and fitness coaches managing 5 to 40 clients</p>
-      <h1>Coaching software that actually tells your clients the <span class="accent-word">truth.</span></h1>
-      <p class="hero-sub">Track habits, food, workouts, and weekly progress in one private client link. Evidence-backed habits, honest adherence numbers, and AI that waits for your review.</p>
-    </div>
-
-    <div class="lead-card" id="apply">
-      <div id="form-container">
-        <h3>Apply as a Founding Coach</h3>
-        <p class="sub">Limited founding spots at introductory pricing. Tell us about your practice.</p>
-        <form id="lead-form" onsubmit="submitLead(event)">
-          <div class="field"><label for="lead-name">Your name</label><input type="text" id="lead-name" name="name" required placeholder="Full name" autocomplete="name"></div>
-          <div class="field"><label for="lead-contact">Email or WhatsApp number</label><input type="text" id="lead-contact" name="contact" required placeholder="Where should we reach you?" autocomplete="email"></div>
-          <div class="field"><label for="lead-range">Roughly how many clients do you coach?</label>
-            <select id="lead-range" name="client_range" required>
-              <option value="">Select a range</option>
-              <option>Just starting out</option>
-              <option>1-10</option>
-              <option>11-25</option>
-              <option>26-50</option>
-              <option>50+</option>
-            </select>
+      <h2 style="margin: 0 0 16px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; max-width: 720px;">See who needs you, before they go quiet</h2>
+      <p style="margin: 0 0 36px; font-size: 18px; color: #4a3a2e; max-width: 620px;">Each morning your clients are sorted into three groups. You start the day knowing who to message first.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        <div style="flex: 2 1 560px; min-width: 0; background: #ffffff; border-radius: 16px; padding: 28px; box-sizing: border-box;">
+          <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600;">Three groups, sorted every morning</h3>
+          <p style="margin: 0 0 24px; font-size: 16px; color: #4a3a2e; max-width: 520px;">Not logging, slipping and on track, from the last 7 completed days. Today isn't counted until it's over.</p>
+          <img data-zoom loading="lazy" decoding="async" src="images/dashboard-groups.webp" alt="Coach dashboard for a demo account: one client not logging for 3 days, one slipping from 83% to 53% of habits, and clients on track, each with a Nudge button" style="display: block; width: 100%; border-radius: 12px; border: 1px solid #ede4d8;">
+        </div>
+        <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+          <div style="background: #ffffff; border-radius: 16px; padding: 28px; flex: 1 1 auto;">
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2c1810" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h10M4 19h7"></path></svg>
+            <h3 style="margin: 12px 0 8px; font-size: 18px; font-weight: 600;">Slipping, with the reason</h3>
+            <p style="margin: 0; font-size: 15px; color: #4a3a2e;">A client who drops against the week before shows why: habits 53% (was 83%), sleep 3 days low.</p>
           </div>
-          <button type="submit" class="submit-btn">Apply for Founding Access</button>
-          <div id="lead-error" style="display:none; color:#A05050; font-size:12px; margin-top:10px; text-align:center;"></div>
-        </form>
-        <div class="form-note">No card required. We reply personally within 24 hours.</div>
-        <div class="form-explore"><a href="#product-proof">See the full product</a></div>
-      </div>
-      <div class="confirmation-panel" id="confirmation-panel">
-        <h4>Application received</h4>
-        <p>Tejas will reach out to you personally within 24 hours via email or WhatsApp to schedule your onboarding.</p>
+          <div style="background: #ffffff; border-radius: 16px; padding: 28px; flex: 1 1 auto;">
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2c1810" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
+            <h3 style="margin: 12px 0 8px; font-size: 18px; font-weight: 600;">Nudge in one tap</h3>
+            <p style="margin: 0; font-size: 15px; color: #4a3a2e;">A push reaches your client's phone. No chasing on WhatsApp.</p>
+          </div>
+          <div style="background: #ffffff; border-radius: 16px; padding: 28px; flex: 1 1 auto;">
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2c1810" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"></path></svg>
+            <h3 style="margin: 12px 0 8px; font-size: 18px; font-weight: 600;">Wins come to you</h3>
+            <p style="margin: 0; font-size: 15px; color: #4a3a2e;">Check-ins, PRs, non-scale victories and requests for help, in one inbox.</p>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="hero-showcase">
-    <div class="hero-showcase-inner">
-      <picture>
-        <source srcset="images/hero-desktop.webp" type="image/webp">
-        <img src="images/hero-desktop.jpg" alt="RESET.RECOMPOSE app showing a PCOS client's daily habit checklist with three evidence-backed habits expanded: inositol supplement citing Unfer V et al., stress management citing Stefanaki C et al., and sleep citing Rao MN et al., each with a Read the evidence link" width="2670" height="1472" loading="eager" decoding="async">
-      </picture>
+    <!-- Calls and tasks -->
+    <div>
+      <h2 style="margin: 0 0 16px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; max-width: 760px;">Every call remembered, every follow-up on time</h2>
+      <p style="margin: 0 0 36px; font-size: 18px; color: #4a3a2e; max-width: 640px;">Session notes and tasks keep track of what you agreed with each client, so nothing slips between calls.</p>
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div style="background: #ffffff; border-radius: 16px; padding: 28px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; align-items: center;">
+          <div style="flex: 1 1 300px; min-width: 0;">
+            <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600;">Call notes that carry into the next call</h3>
+            <p style="margin: 0 0 16px; font-size: 16px; color: #4a3a2e;">Type or dictate your notes after a call. AI organises them into what was discussed, what was decided, what the client will do and what you will do. You check them before saving.</p>
+            <p style="margin: 0; font-size: 16px; color: #4a3a2e;">Before the next call, Prepare shows the last call's decisions, any flags, and each commitment to mark done or not done.</p>
+          </div>
+          <div style="flex: 2 1 500px; min-width: 0; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center;">
+          <figure style="margin: 0; flex: 0 0 240px; max-width: 100%;">
+            <div style="height: 400px; overflow: hidden; background: #2c1810; padding: 8px 8px 0; border-radius: 32px 32px 0 0; box-sizing: border-box;">
+              <img data-zoom loading="lazy" decoding="async" src="images/call-notes-organised.webp" alt="Call notes for a demo client organised into discussion, decisions, flags and what the client will do" style="display: block; width: 100%; height: auto; border-radius: 24px 24px 0 0;">
+            </div>
+            <figcaption style="margin: 12px 0 0; font-size: 14px; color: #6b5744; text-align: center;">After the call: notes organised</figcaption>
+          </figure>
+          <figure style="margin: 0; flex: 0 0 240px; max-width: 100%;">
+            <div style="height: 400px; overflow: hidden; background: #2c1810; padding: 8px 8px 0; border-radius: 32px 32px 0 0; box-sizing: border-box;">
+              <img data-zoom loading="lazy" decoding="async" src="images/call-notes-prepare.webp" alt="Prepare screen before the next call: focus for the period, flags, last call's decisions and commitments to mark done or not done" style="display: block; width: 100%; height: auto; border-radius: 24px 24px 0 0;">
+            </div>
+            <figcaption style="margin: 12px 0 0; font-size: 14px; color: #6b5744; text-align: center;">Before the next call: Prepare</figcaption>
+          </figure>
+          </div>
+        </div>
+        <div style="background: #ffffff; border-radius: 16px; padding: 28px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; align-items: center;">
+          <div style="flex: 1 1 300px; min-width: 0;">
+            <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600;">Tasks for every client, in one list</h3>
+            <p style="margin: 0; font-size: 16px; color: #4a3a2e;">See today, the next 7 days, each client, or what is most urgent. Overdue tasks sit at the top, so a promised plan or a renewal reminder never slips.</p>
+          </div>
+          <div style="flex: 2 1 500px; min-width: 0;">
+            <img data-zoom loading="lazy" decoding="async" src="images/tasks-today.webp" alt="Coach Tasks for today on a demo account: one overdue task to check a client's weekend food logs, and two tasks due today with times and priorities" style="display: block; width: 100%; border-radius: 12px; border: 1px solid #ede4d8;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reports -->
+    <div>
+      <h2 style="margin: 0 0 16px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; max-width: 760px;">Reports for you and your client, saved from your phone</h2>
+      <p style="margin: 0 0 36px; font-size: 18px; color: #4a3a2e; max-width: 640px;">Reviews, Check-in Reports, Workout Insights, Metrics and Blood Marker Trends. Each one comes as a coach copy and a client copy, and saves as a PDF from your phone or laptop.</p>
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div style="background: #ffffff; border-radius: 16px; padding: 28px; box-sizing: border-box;">
+          <p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; color: #8b7355;">Coach copy</p>
+          <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600;">Every number says what it's built on</h3>
+          <p style="margin: 0 0 24px; font-size: 16px; color: #4a3a2e; max-width: 620px;">A Progress Review shows days logged, habits done on logged days, training days and weight. 26 of 28 days, not a bare percentage.</p>
+          <img data-zoom loading="lazy" decoding="async" src="images/review-at-a-glance.webp" alt="Progress Review for a demo client: 26 of 28 days logged, 74% of habits done on logged days, 7 training days and weight at check-in, followed by an At a Glance summary" style="display: block; width: 100%; border-radius: 12px; border: 1px solid #ede4d8;">
+        </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        <div style="flex: 2 1 520px; min-width: 0; background: #ffffff; border-radius: 16px; padding: 28px; box-sizing: border-box;">
+          <p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; color: #8b7355;">Coach copy</p>
+          <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600;">The three strongest patterns, with a question ready</h3>
+          <p style="margin: 0 0 24px; font-size: 16px; color: #4a3a2e; max-width: 560px;">Found by fixed rules from your client's own logs, not by AI. They show what happened together, not what caused what.</p>
+          <img data-zoom loading="lazy" decoding="async" src="images/review-patterns.webp" alt="Patterns section of a review: short sleep and next-day energy, a habit settling in, and foods on over-target days, each with a question to ask the client" style="display: block; width: 100%; border-radius: 12px; border: 1px solid #ede4d8;">
+        </div>
+        <div style="flex: 1 1 260px; min-width: 0; background: #ffffff; border-radius: 16px; padding: 28px 28px 0; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column;">
+          <p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; color: #8b7355;">Client copy</p>
+          <h3 style="margin: 0 0 24px; font-size: 18px; font-weight: 600;">Clients see their own patterns too, in plain words</h3>
+          <div style="margin: auto auto 0; flex: 0 0 auto; height: 480px; overflow: hidden; width: 260px; max-width: 100%; background: #2c1810; padding: 8px 8px 0; border-radius: 32px 32px 0 0; box-sizing: border-box;">
+            <img data-zoom loading="lazy" decoding="async" src="images/patterns-client-phone.webp" alt="Client's own Patterns on a phone: short sleep and next-day energy, and a habit settling in" style="display: block; width: 100%; height: auto; border-radius: 24px 24px 0 0;">
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        <div style="flex: 2 1 520px; min-width: 0; background: #ffffff; border-radius: 16px; padding: 28px; box-sizing: border-box;">
+          <p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; color: #8b7355;">Coach copy</p>
+          <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600;">Workout Insights ends with what to ask next</h3>
+          <p style="margin: 0 0 24px; font-size: 16px; color: #4a3a2e; max-width: 560px;">Lifts that have stalled, short sleep before training, and reasons given for lighter sessions. The coach section never appears in the client's copy.</p>
+          <img data-zoom loading="lazy" decoding="async" src="images/workout-insights-for-the-coach.webp" alt="Coach-only section of Workout Insights: lifts with no new best for 3 or more sessions, pain or niggles by date, how much to trust the data, and questions for the next call" style="display: block; width: 100%; border-radius: 12px; border: 1px solid #ede4d8;">
+        </div>
+        <div style="flex: 1 1 260px; min-width: 0; background: #ffffff; border-radius: 16px; padding: 28px 28px 0; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column;">
+          <p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; color: #8b7355;">Client copy</p>
+          <h3 style="margin: 0 0 24px; font-size: 18px; font-weight: 600;">Every check-in becomes a report they can keep</h3>
+          <div style="margin: auto auto 0; flex: 0 0 auto; height: 480px; overflow: hidden; width: 260px; max-width: 100%; background: #2c1810; padding: 8px 8px 0; border-radius: 32px 32px 0 0; box-sizing: border-box;">
+            <img data-zoom loading="lazy" decoding="async" src="images/checkin-report-client-phone.webp" alt="Client's Check-in Report on a phone: weight, waist, hunger, energy and cravings reported, with weight and waist trend charts" style="display: block; width: 100%; height: auto; border-radius: 24px 24px 0 0;">
+          </div>
+        </div>
+      </div>
+      </div>
+      <p style="margin: 20px 0 0; font-size: 14px; color: #6b5744;">Real exports from the live product, using a demo client. Every name is invented.</p>
+    </div>
+
+    <!-- Story 2 -->
+    <div>
+      <h2 style="margin: 0 0 16px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; max-width: 720px;">Coach with evidence, not opinion</h2>
+      <p style="margin: 0 0 36px; font-size: 18px; color: #4a3a2e; max-width: 620px;">Habit libraries for PCOS, thyroid, diabetes and heart health. Your judgement stays the last word.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+        <div style="flex: 1 1 100%; min-width: 0; background: #ffffff; border-radius: 16px; padding: 28px; box-sizing: border-box;">
+          <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600;">Every habit carries its why</h3>
+          <p style="margin: 0 0 24px; font-size: 16px; color: #4a3a2e; max-width: 620px;">Clients tap "why?" and read the rationale and the study. You stop repeating yourself.</p>
+          <img data-zoom loading="lazy" decoding="async" src="images/habit-evidence.webp" alt="Client habit checklist with three habits expanded, each showing a rationale, a citation and a Read the evidence link" style="display: block; width: 100%; border-radius: 12px; border: 1px solid #ede4d8;">
+        </div>
+        <div style="flex: 1 1 300px; min-width: 0; background: #ffffff; border-radius: 16px; padding: 28px;">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2c1810" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          <h3 style="margin: 12px 0 8px; font-size: 18px; font-weight: 600;">AI that waits for you</h3>
+          <p style="margin: 0; font-size: 15px; color: #4a3a2e;">Blood report values, message drafts and habit suggestions stay pending until you confirm them.</p>
+        </div>
+        <div style="flex: 1 1 300px; min-width: 0; background: #ffffff; border-radius: 16px; padding: 28px;">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2c1810" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <h3 style="margin: 12px 0 8px; font-size: 18px; font-weight: 600;">Clients say what's in the way</h3>
+          <p style="margin: 0; font-size: 15px; color: #4a3a2e;">A "need help?" button on every habit. You see the barrier, then adjust the habit.</p>
+        </div>
+        <div style="flex: 1 1 100%; min-width: 0; background: #ffffff; border-radius: 16px; padding: 28px; box-sizing: border-box;">
+          <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 600;">Blood reports, read for you, confirmed by you</h3>
+          <p style="margin: 0 0 24px; font-size: 16px; color: #4a3a2e; max-width: 640px;">Upload a photo or PDF of the lab report. Values are pulled out and wait for you to check them against the original. Nothing is saved until you do. Every test then builds into Blood Marker Trends.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;">
+          <figure style="margin: 0; flex: 0 0 240px; max-width: 100%;">
+            <div style="height: 460px; overflow: hidden; background: #2c1810; padding: 8px 8px 0; border-radius: 32px 32px 0 0; box-sizing: border-box;">
+              <img data-zoom loading="lazy" decoding="async" src="images/blood-report-review.webp" alt="Blood report review for a demo client: the uploaded sample lab report above, and extracted values marked AI suggested waiting to be checked" style="display: block; width: 100%; height: auto; border-radius: 24px 24px 0 0;">
+            </div>
+            <figcaption style="margin: 12px 0 0; font-size: 14px; color: #6b5744; text-align: center;">In the app: check each value</figcaption>
+          </figure>
+          <figure style="margin: 0; flex: 1 1 420px; min-width: 0;">
+            <img data-zoom loading="lazy" decoding="async" src="images/blood-marker-trends.webp" alt="Blood Marker Trends report for a demo client: latest results by group with lab range, status, change since the previous test and a small trend line" style="display: block; width: 100%; border-radius: 12px; border: 1px solid #ede4d8;">
+            <figcaption style="margin: 12px 0 0; font-size: 14px; color: #6b5744;">Blood Marker Trends: latest results, the lab's own range, and the change since the last test</figcaption>
+          </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story 3 -->
+    <div>
+      <h2 style="margin: 0 0 16px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; max-width: 720px;">Track the whole person</h2>
+      <p style="margin: 0 0 36px; font-size: 18px; color: #4a3a2e; max-width: 620px;">Food, training, habits and cycle, logged by the client and seen by you.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+        <div style="background: #ffffff; border-radius: 16px; padding: 28px 28px 0; overflow: hidden; display: flex; flex-direction: column;">
+          <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 600;">Food logging that takes seconds</h3>
+          <p style="margin: 0 0 24px; font-size: 15px; color: #4a3a2e;">Type or say a meal the way you would say it, in Hindi, English or Hinglish. AI works out calories and macros, with 200+ Indian dishes from IFCT data built in.</p>
+          <div style="margin: auto auto 0; width: 210px; background: #2c1810; padding: 8px 8px 0; border-radius: 32px 32px 0 0;">
+            <img data-zoom loading="lazy" decoding="async" src="images/food-logging.webp" alt="Adding lunch on a phone: 2 chapati, dal, aloo sabzi typed in one line, with a microphone button and matching foods showing calories and macros" style="display: block; width: 100%; height: 330px; object-fit: cover; object-position: top; border-radius: 26px 26px 0 0;">
+          </div>
+        </div>
+        <div style="background: #ffffff; border-radius: 16px; padding: 28px 28px 0; overflow: hidden; display: flex; flex-direction: column;">
+          <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 600;">Workouts with real progression</h3>
+          <p style="margin: 0 0 24px; font-size: 15px; color: #4a3a2e;">Sets, weights and RPE, after a quick readiness check. PRs get the only badge.</p>
+          <div style="margin: auto auto 0; width: 210px; background: #2c1810; padding: 8px 8px 0; border-radius: 32px 32px 0 0;">
+            <img data-zoom loading="lazy" decoding="async" src="images/workout.webp" alt="Completed leg workout with PR badges on three exercises" style="display: block; width: 100%; height: 330px; object-fit: cover; object-position: top; border-radius: 26px 26px 0 0;">
+          </div>
+        </div>
+        <div style="background: #ffffff; border-radius: 16px; padding: 28px 28px 0; overflow: hidden; display: flex; flex-direction: column;">
+          <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 600;">A calendar, not a streak counter</h3>
+          <p style="margin: 0 0 24px; font-size: 15px; color: #4a3a2e;">Which days a habit happened. A missed day resets nothing.</p>
+          <div style="margin: auto auto 0; width: 210px; background: #2c1810; padding: 8px 8px 0; border-radius: 32px 32px 0 0;">
+            <img data-zoom loading="lazy" decoding="async" src="images/habit-history.webp" alt="Habit history calendar showing the days a habit was done" style="display: block; width: 100%; height: 330px; object-fit: cover; object-position: top; border-radius: 26px 26px 0 0;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Stance: the signature section -->
+<section id="refuse" style="background: #2c1810; color: #fdf8f2;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 56px;">
+    <div style="flex: 1 1 360px; min-width: 0;">
+      <h2 style="margin: 0 0 20px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.08;">What we chose not to build</h2>
+      <p style="margin: 0; font-size: 18px; color: #e6dccd; max-width: 420px;">Most coaching apps keep clients busy with points and rings. We kept them honest instead.</p>
+    </div>
+    <ul style="flex: 1 1 520px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;">
+      <li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding: 24px 0; border-top: 1px solid rgba(253,248,242,0.18);">
+        <s style="font-family: 'Lora', Georgia, serif; font-size: 34px; font-weight: 700; text-decoration-color: #c8956c; text-decoration-thickness: 3px; flex: 0 0 260px;">Streaks</s>
+        <span style="font-size: 16px; color: #e6dccd; flex: 1 1 220px;">A missed day resets nothing. Life happens.</span>
+      </li>
+      <li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding: 24px 0; border-top: 1px solid rgba(253,248,242,0.18);">
+        <s style="font-family: 'Lora', Georgia, serif; font-size: 34px; font-weight: 700; text-decoration-color: #c8956c; text-decoration-thickness: 3px; flex: 0 0 260px;">Badges and points</s>
+        <span style="font-size: 16px; color: #e6dccd; flex: 1 1 220px;">Progress is the reward. Workout PRs are the one exception.</span>
+      </li>
+      <li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding: 24px 0; border-top: 1px solid rgba(253,248,242,0.18);">
+        <s style="font-family: 'Lora', Georgia, serif; font-size: 34px; font-weight: 700; text-decoration-color: #c8956c; text-decoration-thickness: 3px; flex: 0 0 260px;">Daily scores</s>
+        <span style="font-size: 16px; color: #e6dccd; flex: 1 1 220px;">A thin week is labelled thin, never dressed up.</span>
+      </li>
+      <li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding: 24px 0; border-top: 1px solid rgba(253,248,242,0.18);">
+        <s style="font-family: 'Lora', Georgia, serif; font-size: 34px; font-weight: 700; text-decoration-color: #c8956c; text-decoration-thickness: 3px; flex: 0 0 260px;">Celebrations and confetti</s>
+        <span style="font-size: 16px; color: #e6dccd; flex: 1 1 220px;">A full ring just fills. No fireworks, no pressure, no guilt on the days it doesn't.</span>
+      </li>
+      <li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 28px; padding: 24px 0; border-top: 1px solid rgba(253,248,242,0.18); border-bottom: 1px solid rgba(253,248,242,0.18);">
+        <s style="font-family: 'Lora', Georgia, serif; font-size: 34px; font-weight: 700; text-decoration-color: #c8956c; text-decoration-thickness: 3px; flex: 0 0 260px;">Unreviewed AI</s>
+        <span style="font-size: 16px; color: #e6dccd; flex: 1 1 220px;">Every suggestion passes through the coach first.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- One link, three taps -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+  <div style="flex: 1 1 460px; min-width: 0;">
+    <h2 style="margin: 0 0 16px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12;">One link. On their home screen in three taps</h2>
+    <p style="margin: 0 0 36px; font-size: 18px; color: #4a3a2e; max-width: 520px;">No app store, no sign-up, no password. Your client doesn't give an email or phone number to start.</p>
+    <div style="display: flex; gap: 20px; align-items: flex-start; margin: 0 0 20px; padding: 0 0 20px; border-bottom: 1px solid #e6dccd;">
+      <span aria-hidden="true" style="flex: 0 0 40px; height: 40px; border-radius: 999px; border: 2px solid #2c1810; box-sizing: border-box; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2c1810" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></span>
+      <div><p style="margin: 0; font-weight: 600;">You add their name</p><p style="margin: 2px 0 0; font-size: 15px; color: #4a3a2e;">That's the only detail needed to start. Then your client takes three taps.</p></div>
+    </div>
+    <ol style="list-style: none; margin: 0 0 32px; padding: 0; display: flex; flex-direction: column; gap: 20px;">
+      <li style="display: flex; gap: 20px; align-items: flex-start;">
+        <span style="flex: 0 0 40px; height: 40px; border-radius: 999px; background: #2c1810; color: #fdf8f2; display: flex; align-items: center; justify-content: center; font-weight: 600;">1</span>
+        <div><p style="margin: 0; font-weight: 600;">Send the link on WhatsApp</p><p style="margin: 2px 0 0; font-size: 15px; color: #4a3a2e;">Each client gets their own private link.</p></div>
+      </li>
+      <li style="display: flex; gap: 20px; align-items: flex-start;">
+        <span style="flex: 0 0 40px; height: 40px; border-radius: 999px; background: #2c1810; color: #fdf8f2; display: flex; align-items: center; justify-content: center; font-weight: 600;">2</span>
+        <div><p style="margin: 0; font-weight: 600;">Tap "Add to Home Screen"</p><p style="margin: 2px 0 0; font-size: 15px; color: #4a3a2e;">Works on any Android phone or iPhone.</p></div>
+      </li>
+      <li style="display: flex; gap: 20px; align-items: flex-start;">
+        <span style="flex: 0 0 40px; height: 40px; border-radius: 999px; background: #2c1810; color: #fdf8f2; display: flex; align-items: center; justify-content: center; font-weight: 600;">3</span>
+        <div><p style="margin: 0; font-weight: 600;">Open it like any app</p><p style="margin: 2px 0 0; font-size: 15px; color: #4a3a2e;">Updates reach every client the moment they ship.</p></div>
+      </li>
+    </ol>
+  </div>
+  <div style="flex: 1 1 320px; min-width: 0; display: flex; justify-content: center;">
+    <div style="position: relative; width: 320px; max-width: 100%; height: 400px; overflow: hidden;">
+      <div style="background: #2c1810; padding: 12px 12px 0; border-radius: 46px 46px 0 0;">
+        <img data-zoom loading="lazy" decoding="async" src="images/client-home.webp" alt="Client app home screen: a greeting, 2 of 5 habits logged today, a Continue today's log button and this week's logged days" style="display: block; width: 100%; border-radius: 37px 37px 0 0;">
+      </div>
+      <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(to bottom, rgba(253,248,242,0), #fdf8f2 85%);"></div>
     </div>
   </div>
 </section>
 
-<div class="wrap">
-  <div class="credibility">
-    <div class="cred-grid">
-      <div class="cred-badge"><span class="logo-mark-badge"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="354 120 288 277" xml:space="preserve"> <path fill="currentColor" opacity="1.000000" stroke="none" d=" M562.764771,151.158569 C592.971375,169.648788 611.672424,195.999222 620.529663,230.606018 C613.410278,231.790695 607.015808,231.561890 600.679016,230.910339 C598.383789,230.674377 598.379395,227.873901 597.746460,226.065384 C591.448486,208.067978 581.451904,192.497208 566.866638,180.161942 C525.277954,144.988846 465.165344,148.608780 428.015778,188.535721 C407.056885,211.061508 397.200531,238.092300 399.578094,268.561371 C403.086151,313.516968 435.920197,349.430420 474.958435,359.787598 C488.943298,363.497894 500.006104,371.524567 509.423615,382.030060 C508.332672,384.218079 506.680023,383.859650 505.270050,383.876190 C441.925323,384.618988 393.729492,343.190399 381.249542,286.682983 C366.114899,218.155472 411.242218,148.694183 480.610687,136.578369 C509.641388,131.507904 536.921692,136.223480 562.764771,151.158569 z"/><path fill="currentColor" opacity="1.000000" stroke="none" d=" M509.665436,317.400970 C508.602783,317.871857 507.864227,318.244171 506.179138,319.093567 C528.884949,340.283264 551.250671,361.155548 573.616394,382.027832 C573.448242,382.464142 573.280151,382.900421 573.112000,383.336731 C566.387451,383.336731 559.617676,382.851105 552.950745,383.470764 C546.024536,384.114532 541.214966,381.574280 536.292725,376.897461 C511.535095,353.374176 486.446564,330.199280 461.496735,306.877930 C460.227844,305.691895 458.437714,304.776581 458.496338,302.511841 C460.451660,301.090302 462.672638,301.805603 464.743988,301.703308 C475.701965,301.161987 486.762024,302.925507 497.629791,300.666992 C512.796326,297.515228 521.430237,284.104553 519.620728,267.008606 C518.102478,252.665482 506.048218,241.416306 491.690002,241.300278 C473.860901,241.156204 456.027588,241.116287 438.200897,241.370071 C433.294128,241.439957 431.887726,239.734741 431.980103,235.027756 C432.256500,220.941422 430.626007,221.988922 444.870209,222.106842 C461.859528,222.247452 478.855377,221.540329 495.839386,222.617706 C518.948059,224.083588 537.718018,243.126511 539.413818,266.468506 C540.645630,283.424072 536.380676,298.065338 523.297607,309.581085 C519.350525,313.055359 514.898682,315.544312 509.665436,317.400970 z"/><path fill="currentColor" opacity="1.000000" stroke="none" d=" M567.614990,352.384277 C560.003845,345.098694 559.995789,345.089417 567.432617,338.611237 C580.213684,327.477722 589.644226,313.944305 595.920654,298.259583 C597.323364,294.754425 599.240784,293.404999 602.963806,293.604889 C608.041077,293.877563 613.143982,293.672974 618.888428,293.672974 C617.376160,301.987915 614.438171,308.816193 611.226990,315.474243 C603.757996,330.960327 593.176331,344.040497 580.184021,355.306824 C576.167480,358.789764 573.203735,359.078674 570.051025,354.671631 C569.482361,353.876740 568.612610,353.297241 567.614990,352.384277 z"/><path class="logo-dot" fill="var(--logo-dot-color, #C8956C)" opacity="1.000000" stroke="none" d=" M596.673157,255.048676 C601.112244,247.294647 608.339355,243.933807 616.022217,245.763046 C623.420837,247.524582 628.792786,253.855164 629.245728,261.346222 C629.702820,268.905670 625.215942,276.111969 618.071777,278.399475 C611.728638,280.430511 605.445618,280.036377 600.446411,275.040039 C594.872375,269.469238 593.414368,262.833405 596.673157,255.048676 z"/> </svg></span></div>
-      <div>
-        <h3>Built in practice, not in a product brief.</h3>
-        <p>RESET.RECOMPOSE was built by a certified nutritionist and personal trainer with 5+ years of practice, and it's not a demo: real clients are coached on this exact platform, every day, right now.</p>
-        <div class="cred-stats">
-          <div class="cred-stat"><span class="num mono">5+ yrs</span><span class="label">certified coaching experience</span></div>
-          <div class="cred-stat"><span class="num mono">Real clients</span><span class="label">coached daily on this platform</span></div>
-          <div class="cred-stat"><span class="num mono">100%</span><span class="label">coach-reviewed AI</span></div>
+<!-- Founder -->
+<section style="background: #f5efe6; border-top: 1px solid #e6dccd; border-bottom: 1px solid #e6dccd;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+    <div style="flex: 0 1 380px; min-width: 0;">
+      <div style="background: #2c1810; color: #fdf8f2; border-radius: 16px; padding: 36px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px;">
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div aria-hidden="true" style="flex: 0 0 76px; height: 76px; border-radius: 999px; background: #fdf8f2; color: #2c1810; display: flex; align-items: center; justify-content: center; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: 30px;">TK</div>
+          <div>
+            <p style="margin: 0; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.2;">Tejas Kadaskar</p>
+            <p style="margin: 4px 0 0; font-size: 15px; color: #e6dccd;">Founder, RESET.RECOMPOSE</p>
+          </div>
         </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section class="proof-section" id="product-proof">
-  <div class="wrap">
-    <div class="section-label">Real product, real data</div>
-    <h2>Show the client week as it really happened.</h2>
-    <p class="section-sub">Every screenshot below is from the live product, with real (anonymized) client data. Click any image to expand.</p>
-    <div class="proof-grid">
-      <div>
-        <div class="proof-frame" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="images/screenshot-1.webp" alt="Real Week Review showing 89% adherence with honest framing about days not logged" width="1400" height="750" loading="lazy" decoding="async">
-        </div>
-        <div class="proof-note">89% is real, but it's built on 4 of 7 days. The app says so, right there. No number pretends to be more certain than it is.</div>
-      </div>
-      <div>
-        <div class="proof-frame" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="images/screenshot-2.webp" alt="Coach metrics report with AI food breakdown and workout log with muscle volume" width="1400" height="750" loading="lazy" decoding="async">
-        </div>
-        <div class="proof-note">The same week, exported clean: food log, AI macro breakdown, and full workout volume by muscle group. Ready to hand to any AI tool, or just read.</div>
-      </div>
-    </div>
-    <p class="proof-caption">Actual exports from a real RESET.RECOMPOSE client, unedited. Click either image to expand.</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Three things most coaching platforms don't do.</h2>
-    <div class="diff-grid">
-      <div class="diff-card">
-        <h4>Every habit is backed by a real study, not a generic tip.</h4>
-        <p>The habit library is built condition by condition: PCOS, thyroid, diabetes, heart health, with each habit citing the research behind it, so you can explain "why" with confidence, every time.</p>
-        <span class="diff-tag">Not a guess. A citation.</span>
-      </div>
-      <div class="diff-card">
-        <h4>AI never touches a client's data unsupervised.</h4>
-        <p>Blood reports, meal plans, habit suggestions: AI assists, but nothing saves until you personally review and confirm it. Your judgment stays the last word, always.</p>
-        <span class="diff-tag">You confirm. Always.</span>
-      </div>
-      <div class="diff-card">
-        <h4>No streaks, no badges, no manufactured pressure.</h4>
-        <p>Numbers are never dressed up past what they can support. A thin sample says so. A missed day doesn't wear a red X. This is a deliberate stance most platforms won't take, because gamification is their whole engagement model.</p>
-        <span class="diff-tag">Real progress, honestly shown.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Everything your clients use, in one link, no app download.</h2>
-    <p class="section-sub">Every screenshot below is the real, live product.</p>
-    <div class="showcase-grid">
-      <div class="shot">
-        <div class="shot-img-frame" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="images/screenshot-3.webp" alt="RESET.RECOMPOSE Home screen, no percentage ring" loading="lazy" decoding="async">
-        </div>
-        <div class="shot-caption">No percentage ring, no grade, just a warm, honest read on today.</div>
-      </div>
-      <div class="shot">
-        <div class="shot-img-frame" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="images/screenshot-4.webp" alt="Habit checklist with evidence links" loading="lazy" decoding="async">
-        </div>
-        <div class="shot-caption">Every habit has a "why?": real evidence, one tap away.</div>
-      </div>
-      <div class="shot">
-        <div class="shot-img-frame" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="images/screenshot-5.webp" alt="Habit history calendar showing cardio training consistency by date" loading="lazy" decoding="async">
-        </div>
-        <div class="shot-caption">Tap any habit to see its full history: which days it happened, and why it matters.</div>
-      </div>
-      <div class="shot">
-        <div class="shot-img-frame" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="images/screenshot-6.webp" alt="Habit history calendar showing nut consumption by date" loading="lazy" decoding="async">
-        </div>
-        <div class="shot-caption">The same calendar view, for any habit: a real, honest record, not a streak counter.</div>
-      </div>
-      <div class="shot">
-        <div class="shot-img-frame" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="images/screenshot-7.webp" alt="Nutrition tracking showing 1855 calories with macro rings and AI-estimated Indian meal breakdown including methi sabzi, toor dal, and chapati" loading="lazy" decoding="async">
-        </div>
-        <div class="shot-caption">Calories and macros from real Indian meals, AI-estimated from plain-language food logs.</div>
-      </div>
-      <div class="shot">
-        <div class="shot-img-frame" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="images/screenshot-8.webp" alt="Completed leg day workout showing 8,545kg total volume with PR badges on Leg Press 130kg, Seated Leg Curl, and Leg Extension" loading="lazy" decoding="async">
-        </div>
-        <div class="shot-caption">Real sets, real weights, real PRs. The only thing we celebrate with a badge.</div>
-      </div>
-      <div class="shot">
-        <div class="shot-img-frame" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="images/screenshot-9.webp" alt="Journey trend chart showing sleep over one month" loading="lazy" decoding="async">
-        </div>
-        <div class="shot-caption">Trend charts for sleep, steps, weight, and more, every metric, over time.</div>
-      </div>
-      <div class="shot">
-        <div class="shot-img-frame" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="images/screenshot-10.webp" alt="Check-in detail with body measurements" loading="lazy" decoding="async">
-        </div>
-        <div class="shot-caption">Full body measurement tracking at every check-in, exportable as a PDF.</div>
-      </div>
-      <div class="shot">
-        <div class="shot-img-frame" onclick="openLightbox(this.querySelector('img').src)">
-          <img src="images/screenshot-11.webp" alt="Full metrics report with habit consistency and daily logs" loading="lazy" decoding="async">
-        </div>
-        <div class="shot-caption">A complete period report: adherence, habits, measurements, and daily logs in one place.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section style="background:var(--bg-card-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
-  <div class="wrap">
-    <h2>Everything you need between check-ins.</h2>
-    <div class="feature-grid">
-      <div class="feature-card"><div class="feature-icon">🔬</div><div><h4>Evidence-cited habit library</h4><p>Over 90 habits across PCOS, thyroid, diabetes, and heart health. Each one links to the study behind it.</p></div></div>
-      <div class="feature-card"><div class="feature-icon">🧠</div><div><h4>20-detector Coaching Brief</h4><p>Sleep, recovery, food patterns, and more: a one-page intelligence summary before every coaching session.</p></div></div>
-      <div class="feature-card"><div class="feature-icon">🎤</div><div><h4>Voice food logging</h4><p>Clients speak their meals in Hindi, English, or Hinglish. AI estimates calories and macros from plain language.</p></div></div>
-      <div class="feature-card"><div class="feature-icon">🩸</div><div><h4>Blood report upload &amp; review</h4><p>AI extracts values from a photo. Coach confirms before anything reaches the client.</p></div></div>
-      <div class="feature-card"><div class="feature-icon">💪</div><div><h4>Workout logging with PR detection</h4><p>Real sets, real weights, real progression. PRs are celebrated, not gamified.</p></div></div>
-      <div class="feature-card"><div class="feature-icon">📊</div><div><h4>Weekly review &amp; PDF exports</h4><p>Adherence, trends, and notes in one exportable view. Clean enough to hand to any other provider.</p></div></div>
-      <div class="feature-card"><div class="feature-icon">🔔</div><div><h4>Habit reminders via push</h4><p>Clients set their own reminder times. Coaches set the habits. No one gets bombarded.</p></div></div>
-      <div class="feature-card"><div class="feature-icon">💬</div><div><h4>Coach messaging &amp; quick reactions</h4><p>Direct messages, weekly AI-drafted summaries, and one-tap reactions to keep clients engaged without burning out.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>From invite to your first client in one sitting.</h2>
-    <div class="steps">
-      <div class="step"><span class="step-num">1</span><h4>Apply as a founding coach</h4><p>Fill out the form above. We'll reach out within 24 hours to set you up personally.</p></div>
-      <div class="step"><span class="step-num">2</span><h4>Set up your first client</h4><p>Add a condition, assign habits, and share a private link. No app download needed. Takes under 10 minutes.</p></div>
-      <div class="step"><span class="step-num">3</span><h4>Coach with full visibility</h4><p>See every habit, meal, workout, and check-in as it happens. AI drafts your weekly messages. You review and send.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="pricing-section">
-  <div class="wrap">
-    <div class="section-label">Founding coach pricing</div>
-    <h2>Everything included. No add-ons.</h2>
-    <div class="founding-banner">Founding cohort: 15 spots at locked introductory pricing. Habits, nutrition, AI, and reporting included from day one.</div>
-    <div class="pricing-grid">
-      <div class="price-card">
-        <h4>Starter</h4>
-        <div class="amount">&#8377;1,999<span class="period">/month</span></div>
-        <div class="limit">Up to 20 clients · Founding coach price</div>
-        <ul class="price-features">
-          <li>Full habit + nutrition tracking</li>
-          <li>Evidence-cited habit library</li>
-          <li>AI nutrition estimation</li>
-          <li>20-detector Coaching Brief</li>
-          <li>AI-drafted weekly messages</li>
-          <li>Blood report upload + AI review</li>
-          <li>Coach messaging</li>
-          <li>Weekly review + PDF export</li>
-          <li>Push notification reminders</li>
+        <ul style="list-style: none; margin: 0; padding: 0; font-size: 16px;">
+          <li style="padding: 12px 0; border-top: 1px solid rgba(253,248,242,0.18);">Certified nutritionist and personal trainer</li>
+          <li style="padding: 12px 0; border-top: 1px solid rgba(253,248,242,0.18);">8+ years of one-to-one coaching</li>
+          <li style="padding: 12px 0; border-top: 1px solid rgba(253,248,242,0.18); border-bottom: 1px solid rgba(253,248,242,0.18);">Coaches his own clients on this app every day</li>
         </ul>
-      </div>
-      <div class="price-card featured">
-        <h4>Growth</h4>
-        <div class="amount">&#8377;3,999<span class="period">/month</span></div>
-        <div class="limit">Up to 40 clients · Founding coach price</div>
-        <ul class="price-features">
-          <li>Full habit + nutrition tracking</li>
-          <li>Evidence-cited habit library</li>
-          <li>AI nutrition estimation</li>
-          <li>20-detector Coaching Brief</li>
-          <li>AI-drafted weekly messages</li>
-          <li>Blood report upload + AI review</li>
-          <li>Coach messaging</li>
-          <li>Weekly review + PDF export</li>
-          <li>Push notification reminders</li>
-        </ul>
+        <a href="https://www.instagram.com/resetwithtejas/" style="display: flex; align-items: center; justify-content: center; gap: 12px; text-decoration: none; color: #2c1810; background: #fdf8f2; padding: 12px 20px; border-radius: 999px; font-size: 16px; font-weight: 600;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2c1810" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><path d="M17.5 6.5h.01"></path></svg>Follow @resetwithtejas</a>
+        <p style="margin: -8px 0 0; font-size: 14px; color: #e6dccd; text-align: center;">Product updates at <a href="https://www.instagram.com/reset.recompose/" style="color: #fdf8f2;">@reset.recompose</a></p>
       </div>
     </div>
-    <div class="pricing-cta">
-      <a href="#apply">Apply for Founding Access</a>
+    <div style="flex: 1 1 460px; min-width: 0;">
+      <h2 style="margin: 0 0 24px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12;">Built by a coach who still coaches</h2>
+      <p style="margin: 0 0 20px; font-size: 18px; color: #4a3a2e; max-width: 600px;">I'm Tejas Kadaskar. I've coached clients for 8+ years, and I built RESET.RECOMPOSE because spreadsheets and chats were costing me the days in between.</p>
+      <p style="margin: 0 0 32px; font-size: 18px; color: #4a3a2e; max-width: 600px;">My own clients log on it every day. Every feature is tested in a real coaching practice before you see it.</p>
+      <blockquote style="margin: 0; padding: 0; font-family: 'Lora', Georgia, serif; font-size: 24px; line-height: 1.45; max-width: 600px;">"Founding coaches get me, not a support ticket. I set up your account personally, and you can message me directly."</blockquote>
+      <p style="margin: 16px 0 0; font-size: 15px; font-weight: 600;">Tejas Kadaskar, founder</p>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>Questions coaches ask</h2>
-    <div class="faq-item">
-      <button class="faq-q" onclick="this.parentElement.classList.toggle('open')" aria-expanded="false">Do my clients need to download an app?<span class="icon">+</span></button>
-      <div class="faq-a" role="region"><p>No. Clients access everything through a private browser link they can bookmark to their phone's home screen. No app store, no password, no friction.</p></div>
+<!-- Pricing -->
+<section id="pricing" style="max-width: 1200px; margin: 0 auto; padding: 104px 24px;">
+  <h2 style="margin: 0 0 16px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; text-align: center;">Try it with your real clients for ₹1,000</h2>
+  <p style="margin: 0 auto 44px; font-size: 18px; color: #4a3a2e; max-width: 640px; text-align: center;">Your first month is ₹1,000 on either plan. That's a full month with your actual clients to see if it fits how you coach. If it doesn't, cancel before month two. If it does, your founding price stays locked for 12 months.</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: center;">
+    <div style="flex: 1 1 340px; max-width: 460px; min-width: 0; background: #ffffff; border: 1px solid #e6dccd; border-radius: 16px; padding: 36px; box-sizing: border-box;">
+      <h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600;">Starter</h3>
+      <p style="margin: 0 0 20px; font-size: 15px; color: #6b5744;">Up to 20 clients</p>
+      <p style="display: inline-block; margin: 0 0 16px; font-size: 14px; font-weight: 600; background: #f5efe6; color: #2c1810; padding: 8px 16px; border-radius: 999px;">First month ₹1,000</p>
+      <p style="margin: 0; font-size: clamp(36px, 9vw, 52px); font-weight: 700; line-height: 1.1; white-space: nowrap;"><span style="font-size: 17px; font-weight: 500; color: #6b5744;">then </span>₹1,999<span style="font-size: 17px; font-weight: 500; color: #6b5744;"> / month</span></p>
+      <p style="margin: 8px 0 0; font-size: 14px; color: #6b5744;">Founding coach price, locked for 12 months</p>
     </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="this.parentElement.classList.toggle('open')" aria-expanded="false">What does "coach-reviewed AI" mean?<span class="icon">+</span></button>
-      <div class="faq-a" role="region"><p>AI suggestions (like blood report analysis, weekly message drafts, or nutrition estimates) stay pending until you review and confirm them. Nothing reaches your client without your approval.</p></div>
+    <div style="flex: 1 1 340px; max-width: 460px; min-width: 0; background: #2c1810; color: #fdf8f2; border-radius: 16px; padding: 36px; box-sizing: border-box;">
+      <h3 style="margin: 0 0 4px; font-size: 20px; font-weight: 600;">Growth</h3>
+      <p style="margin: 0 0 20px; font-size: 15px; color: #e6dccd;">Up to 40 clients</p>
+      <p style="display: inline-block; margin: 0 0 16px; font-size: 14px; font-weight: 600; background: #fdf8f2; color: #2c1810; padding: 8px 16px; border-radius: 999px;">First month ₹1,000</p>
+      <p style="margin: 0; font-size: clamp(36px, 9vw, 52px); font-weight: 700; line-height: 1.1; white-space: nowrap;"><span style="font-size: 17px; font-weight: 500; color: #e6dccd;">then </span>₹3,999<span style="font-size: 17px; font-weight: 500; color: #e6dccd;"> / month</span></p>
+      <p style="margin: 8px 0 0; font-size: 14px; color: #e6dccd;">Founding coach price, locked for 12 months</p>
     </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="this.parentElement.classList.toggle('open')" aria-expanded="false">Is there a contract or lock-in?<span class="icon">+</span></button>
-      <div class="faq-a" role="region"><p>No long-term contract. Founding pricing is locked as long as you remain subscribed. You can cancel anytime.</p></div>
+  </div>
+  <div style="max-width: 944px; margin: 24px auto 0; background: #f5efe6; border-radius: 16px; padding: 32px 36px; box-sizing: border-box;">
+    <p style="margin: 0 0 16px; font-size: 16px; font-weight: 600;">Both plans include</p>
+    <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 28px; font-size: 15px;">
+      <li style="display: flex; gap: 12px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e8b6e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 18px; margin-top: 4px;"><path d="M20 6 9 17l-5-5"></path></svg>Habit and nutrition tracking</li>
+      <li style="display: flex; gap: 12px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e8b6e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 18px; margin-top: 4px;"><path d="M20 6 9 17l-5-5"></path></svg>Evidence-cited habit library</li>
+      <li style="display: flex; gap: 12px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e8b6e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 18px; margin-top: 4px;"><path d="M20 6 9 17l-5-5"></path></svg>AI nutrition estimates</li>
+      <li style="display: flex; gap: 12px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e8b6e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 18px; margin-top: 4px;"><path d="M20 6 9 17l-5-5"></path></svg>Reviews with patterns, week to full programme</li>
+      <li style="display: flex; gap: 12px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e8b6e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 18px; margin-top: 4px;"><path d="M20 6 9 17l-5-5"></path></svg>AI-drafted weekly messages</li>
+      <li style="display: flex; gap: 12px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e8b6e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 18px; margin-top: 4px;"><path d="M20 6 9 17l-5-5"></path></svg>Blood report upload and review</li>
+      <li style="display: flex; gap: 12px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e8b6e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 18px; margin-top: 4px;"><path d="M20 6 9 17l-5-5"></path></svg>Workout logging with PRs</li>
+      <li style="display: flex; gap: 12px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e8b6e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 18px; margin-top: 4px;"><path d="M20 6 9 17l-5-5"></path></svg>Coach and client PDF reports</li>
+      <li style="display: flex; gap: 12px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e8b6e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 18px; margin-top: 4px;"><path d="M20 6 9 17l-5-5"></path></svg>Session notes and tasks</li>
+      <li style="display: flex; gap: 12px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2e8b6e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 18px; margin-top: 4px;"><path d="M20 6 9 17l-5-5"></path></svg>Push reminders and priority support</li>
+    </ul>
+  </div>
+  <div style="text-align: center; margin-top: 36px;">
+    <a href="#apply" style="display: inline-block; font-weight: 600; text-decoration: none; background: #e8734a; color: #2c1810; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Apply for founding access</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="max-width: 820px; margin: 0 auto; padding: 24px 24px 104px;">
+  <h2 style="margin: 0 0 28px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12;">Questions coaches ask</h2>
+  <details style="border-top: 1px solid #e6dccd; padding: 4px 0;">
+    <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-size: 18px; font-weight: 600;">Do my clients need to download an app?<span class="faq-plus" aria-hidden="true" style="font-size: 26px; font-weight: 400; transition: transform 0.2s;">+</span></summary>
+    <p style="margin: 0 0 20px; color: #4a3a2e;">No. Each client opens a private link and adds it to their home screen. No app store and no password.</p>
+  </details>
+  <details style="border-top: 1px solid #e6dccd; padding: 4px 0;">
+    <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-size: 18px; font-weight: 600;">What does "coach-reviewed AI" mean?<span class="faq-plus" aria-hidden="true" style="font-size: 26px; font-weight: 400; transition: transform 0.2s;">+</span></summary>
+    <p style="margin: 0 0 20px; color: #4a3a2e;">AI suggestions stay pending until you review and confirm them. Nothing reaches a client without your approval.</p>
+  </details>
+  <details style="border-top: 1px solid #e6dccd; padding: 4px 0;">
+    <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-size: 18px; font-weight: 600;">Can I choose which habits each client sees?<span class="faq-plus" aria-hidden="true" style="font-size: 26px; font-weight: 400; transition: transform 0.2s;">+</span></summary>
+    <p style="margin: 0 0 20px; color: #4a3a2e;">Yes. Pick from the cited library or write your own, per client and per condition.</p>
+  </details>
+  <details style="border-top: 1px solid #e6dccd; padding: 4px 0;">
+    <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-size: 18px; font-weight: 600;">Does it handle Indian food?<span class="faq-plus" aria-hidden="true" style="font-size: 26px; font-weight: 400; transition: transform 0.2s;">+</span></summary>
+    <p style="margin: 0 0 20px; color: #4a3a2e;">200+ Indian dishes are built in from IFCT data, with AI estimates for anything else.</p>
+  </details>
+  <details style="border-top: 1px solid #e6dccd; padding: 4px 0;">
+    <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-size: 18px; font-weight: 600;">What reports do I get?<span class="faq-plus" aria-hidden="true" style="font-size: 26px; font-weight: 400; transition: transform 0.2s;">+</span></summary>
+    <p style="margin: 0 0 20px; color: #4a3a2e;">Reviews for any period (a week, a month or the whole programme), a Check-in Report after every check-in, Workout Insights, a Metrics Report and Blood Marker Trends. Each has a coach copy and a client copy, and saves as a PDF from your phone or laptop. Patterns are found by fixed rules from the client's own logs, not by AI.</p>
+  </details>
+  <details style="border-top: 1px solid #e6dccd; border-bottom: 1px solid #e6dccd; padding: 4px 0;">
+    <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-size: 18px; font-weight: 600;">What if it isn't right for me?<span class="faq-plus" aria-hidden="true" style="font-size: 26px; font-weight: 400; transition: transform 0.2s;">+</span></summary>
+    <p style="margin: 0 0 20px; color: #4a3a2e;">That's what the ₹1,000 first month is for. Use it with your real clients, and if it doesn't fit how you coach, cancel before your second month. No long-term contract, and you can cancel any month after that too.</p>
+  </details>
+</section>
+
+<!-- Apply -->
+<section id="apply" style="background: #2c1810; color: #fdf8f2;">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center;">
+    <div style="flex: 1 1 420px; min-width: 0;">
+      <h2 style="margin: 0 0 20px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.08;">Apply for founding access</h2>
+      <p style="margin: 0; font-size: 18px; color: #e6dccd; max-width: 440px;">15 spots. Tell us about your practice and Tejas will reply personally within 24 hours.</p>
     </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="this.parentElement.classList.toggle('open')" aria-expanded="false">Can I customize which habits my clients see?<span class="icon">+</span></button>
-      <div class="faq-a" role="region"><p>Yes. You choose from the evidence-cited library or create your own. Each client gets a tailored set based on their condition and goals.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="this.parentElement.classList.toggle('open')" aria-expanded="false">Does it work with WhatsApp?<span class="icon">+</span></button>
-      <div class="faq-a" role="region"><p>The platform has its own messaging system, but the client link can be shared via WhatsApp. Push notifications for habit reminders work directly through the browser.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="this.parentElement.classList.toggle('open')" aria-expanded="false">What about the Indian food database?<span class="icon">+</span></button>
-      <div class="faq-a" role="region"><p>We have 200+ Indian composite dishes (dal, roti, sabzi, regional foods) built on IFCT 2017 data, plus AI estimation for anything not in the library.</p></div>
+    <form id="lead-form" onsubmit="submitLead(event)" style="flex: 1 1 420px; min-width: 0; background: #fdf8f2; color: #2c1810; border-radius: 16px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label for="lead-name" style="font-size: 14px; font-weight: 600;">Your name</label>
+        <input id="lead-name" name="name" type="text" required autocomplete="name" placeholder="Full name" style="font: inherit; font-size: 16px; padding: 12px 16px; border: 1.5px solid #cbbba4; border-radius: 10px; background: #ffffff; color: #2c1810;">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label for="lead-contact" style="font-size: 14px; font-weight: 600;">Email or WhatsApp number</label>
+        <input id="lead-contact" name="contact" type="text" required autocomplete="email" placeholder="Where should we reach you?" style="font: inherit; font-size: 16px; padding: 12px 16px; border: 1.5px solid #cbbba4; border-radius: 10px; background: #ffffff; color: #2c1810;">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <label for="lead-range" style="font-size: 14px; font-weight: 600;">How many clients do you coach?</label>
+        <select id="lead-range" name="client_range" style="font: inherit; font-size: 16px; padding: 12px 16px; border: 1.5px solid #cbbba4; border-radius: 10px; background: #ffffff; color: #2c1810;">
+          <option value="">Select a range</option>
+          <option>Just starting out</option>
+          <option>1 to 10</option>
+          <option>11 to 25</option>
+          <option>26 to 40</option>
+          <option>40+</option>
+        </select>
+      </div>
+      <button type="submit" id="lead-submit" style="font: inherit; font-size: 16px; font-weight: 600; margin-top: 8px; padding: 16px; border: none; border-radius: 999px; background: #e8734a; color: #2c1810; cursor: pointer;">Apply for founding access</button>
+      <p id="lead-error" role="alert" style="display: none; margin: 0; font-size: 14px; color: #a33a2a; text-align: center;"></p>
+      <p style="margin: 0; font-size: 14px; color: #6b5744; text-align: center;">No card required</p>
+    </form>
+    <div id="lead-thanks" role="status" style="display: none; flex: 1 1 420px; min-width: 0; background: #fdf8f2; color: #2c1810; border-radius: 16px; padding: 32px; box-sizing: border-box;">
+      <h3 style="margin: 0 0 8px; font-family: 'Lora', Georgia, serif; font-weight: 700; font-size: 26px;">Thank you, your application is in</h3>
+      <p style="margin: 0; font-size: 16px; color: #4a3a2e;">Tejas will reply personally within 24 hours. Keep an eye on the email or WhatsApp number you gave.</p>
     </div>
   </div>
 </section>
 
-<section class="final-cta">
-  <div class="wrap">
-    <h2>Ready to coach with honest data?</h2>
-    <p class="section-sub">Join the founding cohort and help shape the platform from inside a real coaching practice.</p>
-    <a class="cta-btn-large" href="#apply">Apply for Founding Access</a>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="wordmark-group" style="justify-content:center; margin-bottom:6px;">
-      <span class="logo-mark"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="354 120 288 277" xml:space="preserve"> <path fill="currentColor" opacity="1.000000" stroke="none" d=" M562.764771,151.158569 C592.971375,169.648788 611.672424,195.999222 620.529663,230.606018 C613.410278,231.790695 607.015808,231.561890 600.679016,230.910339 C598.383789,230.674377 598.379395,227.873901 597.746460,226.065384 C591.448486,208.067978 581.451904,192.497208 566.866638,180.161942 C525.277954,144.988846 465.165344,148.608780 428.015778,188.535721 C407.056885,211.061508 397.200531,238.092300 399.578094,268.561371 C403.086151,313.516968 435.920197,349.430420 474.958435,359.787598 C488.943298,363.497894 500.006104,371.524567 509.423615,382.030060 C508.332672,384.218079 506.680023,383.859650 505.270050,383.876190 C441.925323,384.618988 393.729492,343.190399 381.249542,286.682983 C366.114899,218.155472 411.242218,148.694183 480.610687,136.578369 C509.641388,131.507904 536.921692,136.223480 562.764771,151.158569 z"/><path fill="currentColor" opacity="1.000000" stroke="none" d=" M509.665436,317.400970 C508.602783,317.871857 507.864227,318.244171 506.179138,319.093567 C528.884949,340.283264 551.250671,361.155548 573.616394,382.027832 C573.448242,382.464142 573.280151,382.900421 573.112000,383.336731 C566.387451,383.336731 559.617676,382.851105 552.950745,383.470764 C546.024536,384.114532 541.214966,381.574280 536.292725,376.897461 C511.535095,353.374176 486.446564,330.199280 461.496735,306.877930 C460.227844,305.691895 458.437714,304.776581 458.496338,302.511841 C460.451660,301.090302 462.672638,301.805603 464.743988,301.703308 C475.701965,301.161987 486.762024,302.925507 497.629791,300.666992 C512.796326,297.515228 521.430237,284.104553 519.620728,267.008606 C518.102478,252.665482 506.048218,241.416306 491.690002,241.300278 C473.860901,241.156204 456.027588,241.116287 438.200897,241.370071 C433.294128,241.439957 431.887726,239.734741 431.980103,235.027756 C432.256500,220.941422 430.626007,221.988922 444.870209,222.106842 C461.859528,222.247452 478.855377,221.540329 495.839386,222.617706 C518.948059,224.083588 537.718018,243.126511 539.413818,266.468506 C540.645630,283.424072 536.380676,298.065338 523.297607,309.581085 C519.350525,313.055359 514.898682,315.544312 509.665436,317.400970 z"/><path fill="currentColor" opacity="1.000000" stroke="none" d=" M567.614990,352.384277 C560.003845,345.098694 559.995789,345.089417 567.432617,338.611237 C580.213684,327.477722 589.644226,313.944305 595.920654,298.259583 C597.323364,294.754425 599.240784,293.404999 602.963806,293.604889 C608.041077,293.877563 613.143982,293.672974 618.888428,293.672974 C617.376160,301.987915 614.438171,308.816193 611.226990,315.474243 C603.757996,330.960327 593.176331,344.040497 580.184021,355.306824 C576.167480,358.789764 573.203735,359.078674 570.051025,354.671631 C569.482361,353.876740 568.612610,353.297241 567.614990,352.384277 z"/><path class="logo-dot" fill="var(--logo-dot-color, #C8956C)" opacity="1.000000" stroke="none" d=" M596.673157,255.048676 C601.112244,247.294647 608.339355,243.933807 616.022217,245.763046 C623.420837,247.524582 628.792786,253.855164 629.245728,261.346222 C629.702820,268.905670 625.215942,276.111969 618.071777,278.399475 C611.728638,280.430511 605.445618,280.036377 600.446411,275.040039 C594.872375,269.469238 593.414368,262.833405 596.673157,255.048676 z"/> </svg></span>
-      <div class="wordmark">RESET<span class="dot">.</span>RECOMPOSE</div>
+<!-- Footer -->
+<footer style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 40px;">
+  <div style="display: flex; flex-wrap: wrap; gap: 40px 64px; justify-content: space-between;">
+    <div style="flex: 1 1 260px; min-width: 0;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <img src="images/rr-mark.png" alt="" style="width: 34px; height: 34px;">
+        <span style="font-weight: 600; font-size: 16px; letter-spacing: 0.06em;">RESET<span style="color: #c8956c;">.</span>RECOMPOSE</span>
+      </div>
+      <p style="margin: 16px 0 0; font-family: 'Lora', Georgia, serif; font-size: 18px;">Better coaching. Clearer progress.</p>
+      <p style="margin: 8px 0 0; font-size: 15px; color: #6b5744;">Coaching software for independent coaches in India.</p>
     </div>
-    <p>resetrecompose.com</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 32px 64px;">
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px;">
+        <p style="margin: 0 0 4px; font-weight: 600;">Product</p>
+        <a href="#product" style="text-decoration: none;">How it works</a>
+        <a href="#pricing" style="text-decoration: none;">Pricing</a>
+        <a href="#faq" style="text-decoration: none;">FAQ</a>
+        <a href="https://coach.app.resetrecompose.com" style="text-decoration: none;">Coach login</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px;">
+        <p style="margin: 0 0 4px; font-weight: 600;">Contact</p>
+        <a href="mailto:tejas.reset.recompose@gmail.com" style="text-decoration: none;">tejas.reset.recompose@gmail.com</a>
+        <a href="https://www.instagram.com/reset.recompose/" style="text-decoration: none;">Instagram</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px;">
+        <p style="margin: 0 0 4px; font-weight: 600;">Legal</p>
+        <a href="privacy.html" style="text-decoration: none;">Privacy notice</a>
+        <a href="terms.html#coaches" style="text-decoration: none;">Terms for coaches</a>
+        <a href="terms.html#clients" style="text-decoration: none;">Terms for clients</a>
+      </div>
+    </div>
   </div>
+  <p style="margin: 48px 0 0; padding-top: 24px; border-top: 1px solid #e6dccd; font-size: 14px; color: #6b5744;">© 2026 RESET.RECOMPOSE</p>
 </footer>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-  <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close expanded image">&times;</button>
-  <img id="lightbox-img" src="" alt="Expanded screenshot">
+<!-- Email button -->
+<a class="email-fab" aria-label="Email us" href="mailto:tejas.reset.recompose@gmail.com" style="position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 8px; background: #2c1810; color: #fdf8f2; text-decoration: none; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 999px; box-shadow: 0 10px 28px rgba(44,24,16,0.28);">
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fdf8f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+  <span class="fab-text">Email us</span>
+</a>
+
 </div>
-
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <button type="button" id="lightbox-close">Close</button>
+  <img id="lightbox-img" alt="">
+</div>
 <script>
-  function openLightbox(src){
-    document.getElementById('lightbox-img').src = src;
-    document.getElementById('lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox(e){
-    if(e.target.id === 'lightbox-img') return;
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox({target:{id:''}}); });
+(function(){
+  var box=document.getElementById('lightbox'), big=document.getElementById('lightbox-img');
+  function open(img){ big.src=img.currentSrc||img.src; big.alt=img.alt; box.classList.add('open'); document.body.style.overflow='hidden'; document.getElementById('lightbox-close').focus(); }
+  function close(){ box.classList.remove('open'); document.body.style.overflow=''; big.src=''; }
+  document.querySelectorAll('img[data-zoom]').forEach(function(img){
+    img.setAttribute('tabindex','0'); img.setAttribute('role','button');
+    img.addEventListener('click',function(){ open(img); });
+    img.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(img); } });
+  });
+  box.addEventListener('click',function(e){ if(e.target!==big) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&box.classList.contains('open')) close(); });
+})();
 
-  const SUPABASE_URL = "https://cvnmoxcodersqhcgvily.supabase.co";
-  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN2bm1veGNvZGVyc3FoY2d2aWx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5ODIzMDYsImV4cCI6MjA5NjU1ODMwNn0.agsn2VOkrFQ20TF6GsJ3dF41mBLktAlncYBaWUScQyM";
-
-  async function submitLead(event){
-    event.preventDefault();
-    const btn = event.target.querySelector('.submit-btn');
-    const errorEl = document.getElementById('lead-error');
-    errorEl.style.display = 'none';
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
-    try{
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/landing_leads`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_ANON_KEY,
-          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-        },
-        body: JSON.stringify({
-          name: document.getElementById('lead-name').value,
-          contact: document.getElementById('lead-contact').value,
-          client_range: document.getElementById('lead-range').value,
-        }),
-      });
-      if(!res.ok) throw new Error('submit failed');
-      document.getElementById('form-container').querySelector('form').style.display = 'none';
-      document.getElementById('form-container').querySelector('h3').style.display = 'none';
-      document.getElementById('form-container').querySelector('.sub').style.display = 'none';
-      document.getElementById('form-container').querySelector('.form-note').style.display = 'none';
-      document.getElementById('form-container').querySelector('.form-explore').style.display = 'none';
-      document.getElementById('confirmation-panel').classList.add('show');
-    }catch(err){
-      btn.textContent = 'Apply for Founding Access';
-      btn.disabled = false;
-      errorEl.textContent = "Something went wrong. Please try again, or email tejas@resetrecompose.com directly.";
-      errorEl.style.display = 'block';
-    }
+const SUPABASE_URL = "https://cvnmoxcodersqhcgvily.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN2bm1veGNvZGVyc3FoY2d2aWx5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5ODIzMDYsImV4cCI6MjA5NjU1ODMwNn0.agsn2VOkrFQ20TF6GsJ3dF41mBLktAlncYBaWUScQyM";
+async function submitLead(event){
+  event.preventDefault();
+  var btn=document.getElementById('lead-submit'), err=document.getElementById('lead-error');
+  var label=btn.textContent;
+  err.style.display='none'; btn.textContent='Sending...'; btn.disabled=true;
+  try{
+    var res=await fetch(SUPABASE_URL+'/rest/v1/landing_leads',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},
+      body:JSON.stringify({
+        name:document.getElementById('lead-name').value.trim(),
+        contact:document.getElementById('lead-contact').value.trim(),
+        client_range:document.getElementById('lead-range').value
+      })
+    });
+    if(!res.ok) throw new Error('submit failed');
+    document.getElementById('lead-form').style.display='none';
+    document.getElementById('lead-thanks').style.display='block';
+  }catch(e){
+    btn.textContent=label; btn.disabled=false;
+    err.textContent='Something went wrong. Please try again, or email tejas.reset.recompose@gmail.com.';
+    err.style.display='block';
   }
+}
 </script>
 </body>
 </html>
